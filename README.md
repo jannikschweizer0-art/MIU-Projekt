@@ -1,6 +1,13 @@
-# MIU-Projekt
+# Digitaler Klassenraum der Zukunft
 
-Webanwendung mit **Angular** (Frontend) und **PocketBase** (Backend).
+Website, auf der sich Studierende und Lehrende über die Ausstattung des Klassenraums der Zukunft
+und über umgesetzte Projekte informieren können. Gebaut mit **Angular** (Frontend) und
+**PocketBase** (Backend). Abnahme: 10.02.2027.
+
+**Wer macht was?**
+- **Besucher:innen** sehen die Website und lesen Geräte und Projekte.
+- **Admins** pflegen die Daten über die **Admin-Oberfläche von PocketBase** (http://127.0.0.1:8090/_/).
+  Das ist unser Admin-Werkzeug aus dem Lastenheft (Z-03), dafür bauen wir keine eigenen Seiten.
 
 ```
 frontend/   Angular-App (läuft mit Node, http://localhost:4200)
@@ -105,9 +112,46 @@ npx ng generate component pages/<name>
 Dann:
 1. In `src/app/app.routes.ts` eine Route hinzufügen, z. B. `{ path: 'name', component: Name },`
 2. In `src/app/app.html` einen Link hinzufügen: `<a routerLink="/name">Name</a>`
-3. Als Vorlage für das Laden und Speichern von Daten die Seite `pages/liste` nehmen (wird im Seminar angelegt).
+3. Als Vorlage für das Laden von Daten die Seite `pages/geraete` nehmen (wird im Seminar angelegt).
 
 Die Verbindung zu PocketBase steckt in `src/app/core/pocketbase.service.ts`.
+
+## Rechte in PocketBase (API Rules)
+
+Jede Collection hat in der Admin-Oberfläche einen Tab **API Rules**.
+Ein **Schloss** bedeutet: nur Admins dürfen das. **Offen** (leeres Feld) bedeutet: alle dürfen das.
+
+| Collection | List / View | Create | Update / Delete |
+|---|---|---|---|
+| `geraete`, `projekte` (Inhalte der Website) | offen | Schloss | Schloss |
+| `meldungen` (Formulare) | Schloss | offen | Schloss |
+
+## Vorlage: Daten speichern (z. B. für Formulare)
+
+```ts
+// in der .ts-Datei der Seite
+private pb = inject(PocketbaseService).client;
+gesendet = signal(false);
+
+async absenden(typ: string, text: string) {
+  await this.pb.collection('meldungen').create({ typ, text });
+  this.gesendet.set(true);
+}
+```
+
+```html
+<!-- in der .html-Datei der Seite -->
+@if (gesendet()) {
+  <p>Danke, deine Meldung ist angekommen.</p>
+} @else {
+  <select #typ>
+    <option value="mangel">Mangel melden</option>
+    <option value="anschaffung">Anschaffung vorschlagen</option>
+  </select>
+  <textarea #text></textarea>
+  <button (click)="absenden(typ.value, text.value)">Absenden</button>
+}
+```
 
 ## Wenn etwas nicht klappt
 
