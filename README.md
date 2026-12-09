@@ -1,13 +1,7 @@
 # Digitaler Klassenraum der Zukunft
 
 Website, auf der sich Studierende und Lehrende über die Ausstattung des Klassenraums der Zukunft
-und über umgesetzte Projekte informieren können. Gebaut mit **Angular** (Frontend) und
-**PocketBase** (Backend). Abnahme: 10.02.2027.
-
-**Wer macht was?**
-- **Besucher:innen** sehen die Website und lesen Geräte und Projekte.
-- **Admins** pflegen die Daten über die **Admin-Oberfläche von PocketBase** (http://127.0.0.1:8090/_/).
-  Das ist unser Admin-Werkzeug aus dem Lastenheft (Z-03), dafür bauen wir keine eigenen Seiten.
+und über umgesetzte Projekte informieren können.
 
 ```
 frontend/   Angular-App (läuft mit Node, http://localhost:4200)
@@ -15,9 +9,6 @@ backend/    PocketBase: Download-Skripte und Datenbankschema (pb_migrations)
             (läuft eigenständig, http://127.0.0.1:8090)
 ```
 
-**Node.js** führt JavaScript außerhalb des Browsers aus. Wir brauchen es für die
-Entwicklungswerkzeuge von Angular. **npm** kommt mit Node und installiert die Bibliotheken
-aus `frontend/package.json`. PocketBase braucht kein Node.
 
 ## Voraussetzungen
 
