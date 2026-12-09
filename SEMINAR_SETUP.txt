@@ -1,0 +1,174 @@
+SEMINAR: PROJEKT-SETUP – BEFEHLE ZUM KOPIEREN
+=============================================
+
+So benutzt du diese Datei:
+- Kopiere immer nur die EINGERÜCKTEN Zeilen ins Terminal, eine nach der anderen.
+- Wenn es zwei Varianten gibt, nimm die für dein System (Windows oder Mac).
+- Erst weitermachen, wenn der Befehl fertig ist (das Terminal wartet wieder auf Eingabe).
+
+Wir arbeiten mit DREI Terminals in VS Code:
+- Terminal 1: Frontend (Angular)
+- Terminal 2: Backend (PocketBase)
+- Terminal 3: Git
+
+Ein neues Terminal öffnest du in VS Code mit dem "+" im Terminalbereich.
+Jedes neue Terminal startet automatisch im Hauptordner MIU-Projekt.
+
+
+============================================================
+SCHRITT 1: NODE INSTALLIEREN
+============================================================
+
+Windows:
+
+    winget install OpenJS.NodeJS.LTS
+
+Mac: Den Installer (LTS, .pkg) von https://nodejs.org herunterladen
+und per Doppelklick installieren.
+
+DANACH: VS Code komplett schließen und neu öffnen (Mac: Cmd+Q).
+Dann VS Code -> Datei -> Ordner öffnen -> MIU-Projekt
+und Terminal -> Neues Terminal.
+
+Prüfen, ob es geklappt hat (eine Versionsnummer wie v24... muss erscheinen):
+
+    node -v
+
+
+============================================================
+SCHRITT 2: PROJEKT HOLEN UND PAKETE INSTALLIEREN  (Terminal 1)
+============================================================
+
+Prüfen, ob dein Ordner sauber ist. Es sollte "nothing to commit" erscheinen:
+
+    git status
+
+Falls dort Dateien vom letzten Mal stehen, die du nicht brauchst:
+
+    git stash -u
+
+Neuesten Stand holen:
+
+    git pull
+
+Pakete für das Frontend installieren (dauert ein paar Minuten):
+
+    cd frontend
+
+    npm install
+
+Während npm install läuft, gleich mit Schritt 3 weitermachen.
+
+Windows, falls "Ausführung von Skripten ist deaktiviert" erscheint:
+
+    Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+Mit J bestätigen, dann npm install nochmal ausführen.
+
+
+============================================================
+SCHRITT 3: POCKETBASE STARTEN  (Terminal 2 – mit "+" neu öffnen)
+============================================================
+
+    cd backend
+
+PocketBase herunterladen (nur einmal nötig):
+
+Windows:
+
+    powershell -ExecutionPolicy Bypass -File setup.ps1
+
+Mac:
+
+    sh setup.sh
+
+PocketBase starten:
+
+Windows:
+
+    .\pocketbase.exe serve
+
+Mac:
+
+    ./pocketbase serve
+
+Der Browser öffnet sich. Lege ein Admin-Konto an (E-Mail und Passwort frei wählbar,
+gut merken!). Falls sich der Browser nicht öffnet: Strg+Klick (Mac: Cmd+Klick)
+auf den Link im Terminal.
+
+Admin-Oberfläche:   http://127.0.0.1:8090/_/
+
+Firewall-Abfrage? -> "Zulassen" / "Erlauben" klicken.
+
+Mac, falls "kann nicht geöffnet werden" / "Entwickler nicht verifiziert":
+
+    xattr -d com.apple.quarantine pocketbase
+
+Danach nochmal starten.
+
+DIESES TERMINAL OFFEN LASSEN!
+
+
+============================================================
+SCHRITT 4: FRONTEND STARTEN  (zurück in Terminal 1)
+============================================================
+
+Wenn npm install fertig ist:
+
+    npm start
+
+Im Browser öffnen:   http://localhost:4200
+
+DIESES TERMINAL AUCH OFFEN LASSEN!
+
+Jetzt laufen zwei Programme: PocketBase (Terminal 2) und Angular (Terminal 1).
+
+
+============================================================
+SCHRITT 5: COLLECTION ÜBERNEHMEN  (Terminal 3 – mit "+" neu öffnen)
+============================================================
+
+Nur zuschauen, bis die vorführende Person "gepusht" sagt. Dann:
+
+    git pull
+
+Danach PocketBase neu starten: in Terminal 2 Strg+C drücken (Mac: Ctrl+C), dann:
+
+Windows:
+
+    .\pocketbase.exe serve
+
+Mac:
+
+    ./pocketbase serve
+
+Admin-Oberfläche neu laden -> die Collection "geraete" ist da.
+Trag 3–4 Geräte aus dem Klassenraum ein (+ New record).
+
+
+============================================================
+SCHRITT 6: GERÄTEÜBERSICHT ÜBERNEHMEN  (Terminal 3)
+============================================================
+
+Nur zuschauen, bis die vorführende Person "gepusht" sagt. Dann:
+
+    git pull
+
+Browser mit http://localhost:4200 neu laden (F5).
+Du siehst jetzt DEINE eigenen Geräte.
+
+Falls die Seite nicht neu lädt: in Terminal 1 Strg+C, dann:
+
+    npm start
+
+
+============================================================
+AM ENDE: BEENDEN
+============================================================
+
+In Terminal 1 und Terminal 2 jeweils Strg+C drücken (Mac: Ctrl+C).
+
+
+============================================================
+ZUHAUSE: SIEHE frontend/BEFEHLE.txt UND backend/BEFEHLE.txt
+============================================================
