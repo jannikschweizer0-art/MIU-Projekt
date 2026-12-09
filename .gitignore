@@ -1,0 +1,12 @@
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+
+# Frontend (zusaetzlich zu frontend/.gitignore)
+node_modules/
+
+# Backend: PocketBase-Programm und lokale Daten gehoeren NICHT ins Repo
+backend/pocketbase
+backend/pocketbase.exe
+backend/pb_data/
+backend/*.zip
