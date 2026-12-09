@@ -1,0 +1,109 @@
+BACKEND (PocketBase) – DIE WICHTIGSTEN BEFEHLE
+==============================================
+
+Alle Befehle im Terminal von VS Code ausführen, im Ordner "backend".
+Dorthin kommst du vom Hauptordner MIU-Projekt aus mit:
+
+    cd backend
+
+
+------------------------------------------------------------
+STARTEN (jedes Mal, wenn du arbeitest)
+------------------------------------------------------------
+
+    Windows:   .\pocketbase.exe serve
+    Mac:       ./pocketbase serve
+
+-> Das Terminal OFFEN LASSEN, solange du arbeitest.
+   Wird es geschlossen, ist PocketBase aus und die Website zeigt keine Daten.
+
+Admin-Oberfläche im Browser:   http://127.0.0.1:8090/_/
+(Login: dein Admin-Konto aus dem Seminar)
+
+
+------------------------------------------------------------
+BEENDEN
+------------------------------------------------------------
+
+    Strg+C im Terminal  (auf dem Mac auch Ctrl+C, nicht Cmd+C)
+
+
+------------------------------------------------------------
+EINMALIG: PocketBase herunterladen
+(nur nötig, wenn pocketbase.exe bzw. pocketbase noch fehlt)
+------------------------------------------------------------
+
+    Windows:   powershell -ExecutionPolicy Bypass -File setup.ps1
+    Mac:       sh setup.sh
+
+
+------------------------------------------------------------
+NACH "git pull"
+------------------------------------------------------------
+
+Gibt es neue Dateien im Ordner backend/pb_migrations?
+-> PocketBase beenden (Strg+C) und neu starten.
+   Danach sind neue Collections und Felder auch bei dir da.
+
+
+------------------------------------------------------------
+DATENBANK ÄNDERN (Collection oder Feld anlegen/ändern)
+------------------------------------------------------------
+
+1. VORHER in der Gruppe ankündigen. Immer nur eine Person zur Zeit!
+2. In der Admin-Oberfläche die Änderung machen und speichern.
+   PocketBase legt automatisch eine neue Datei in pb_migrations an.
+3. Im Hauptordner MIU-Projekt:
+
+       git pull
+       git add backend/pb_migrations
+       git commit -m "Collection xyz angelegt"
+       git push
+
+4. Den anderen Bescheid sagen: "git pull und PocketBase neu starten".
+
+Wichtig: Dateien in pb_migrations nie von Hand ändern oder löschen.
+
+
+------------------------------------------------------------
+RECHTE (Tab "API Rules" einer Collection)
+------------------------------------------------------------
+
+Schloss zu  = nur Admins dürfen das
+Schloss auf = alle dürfen das
+
+    geraete, projekte:  List + View offen, Rest gesperrt
+    meldungen:          Create offen, Rest gesperrt
+
+
+------------------------------------------------------------
+WENN ETWAS NICHT KLAPPT
+------------------------------------------------------------
+
+"Port 8090 already in use" / Adresse belegt
+-> PocketBase läuft schon in einem anderen Terminal. Dort Strg+C drücken
+   oder das alte Terminal schließen.
+
+Mac: "pocketbase kann nicht geöffnet werden" / Entwickler nicht verifiziert
+-> xattr -d com.apple.quarantine pocketbase
+   dann neu starten.
+
+Collection fehlt bei dir ("Missing collection")
+-> git pull, dann PocketBase neu starten.
+
+Lokale Datenbank ist kaputt oder total durcheinander
+-> PocketBase beenden, dann:
+       Windows:   Remove-Item -Recurse -Force pb_data
+       Mac:       rm -rf pb_data
+   PocketBase neu starten und ein neues Admin-Konto anlegen.
+   ACHTUNG: Deine lokalen Testdaten sind dann weg. Das Schema bleibt.
+
+
+------------------------------------------------------------
+WAS GEHÖRT NICHT INS REPO?
+------------------------------------------------------------
+
+pb_data/                 = deine lokalen Daten (jede:r hat eigene)
+pocketbase.exe / pocketbase = das Programm (lädt setup.ps1 / setup.sh)
+
+Beides wird von Git automatisch ignoriert.

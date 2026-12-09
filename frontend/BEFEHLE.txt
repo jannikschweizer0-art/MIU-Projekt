@@ -1,0 +1,117 @@
+FRONTEND (Angular) – DIE WICHTIGSTEN BEFEHLE
+============================================
+
+Alle Befehle im Terminal von VS Code ausführen, im Ordner "frontend".
+Dorthin kommst du vom Hauptordner MIU-Projekt aus mit:
+
+    cd frontend
+
+Die Befehle sind auf Windows und Mac gleich.
+
+
+------------------------------------------------------------
+SO STARTEST DU ZUHAUSE
+------------------------------------------------------------
+
+1. VS Code öffnen -> Datei -> Ordner öffnen -> MIU-Projekt
+2. Terminal -> Neues Terminal
+3. Neuesten Stand holen (im Hauptordner MIU-Projekt):
+
+       git pull
+
+4. Backend starten (siehe backend/BEFEHLE.txt), Terminal offen lassen
+5. Mit "+" im Terminalbereich ein zweites Terminal öffnen:
+
+       cd frontend
+       npm start
+
+6. Im Browser öffnen:   http://localhost:4200
+
+-> Auch dieses Terminal OFFEN LASSEN. Wenn du Code speicherst (Strg+S),
+   lädt die Seite im Browser von selbst neu.
+
+
+------------------------------------------------------------
+BEENDEN
+------------------------------------------------------------
+
+    Strg+C im Terminal  (auf dem Mac auch Ctrl+C, nicht Cmd+C)
+
+
+------------------------------------------------------------
+NACH "git pull"
+------------------------------------------------------------
+
+Hat sich frontend/package.json geändert?
+Oder kommt der Fehler "Cannot find module ..."?
+-> Server beenden (Strg+C), dann:
+
+       npm install
+       npm start
+
+
+------------------------------------------------------------
+NEUE SEITE ANLEGEN
+------------------------------------------------------------
+
+    npx ng generate component pages/meine-seite
+
+Dann:
+1. In src/app/app.routes.ts eine Route ergänzen, z. B.
+       { path: 'meine-seite', component: MeineSeite },
+   (und oben den Import, VS Code schlägt ihn meist automatisch vor)
+2. Link in src/app/app.html: Person mit Issue 3 (Navigation) Bescheid sagen
+3. Vorlage zum Laden von Daten: src/app/pages/geraete
+   Vorlage zum Speichern (Formulare): README.md, Abschnitt "Vorlage: Daten speichern"
+
+
+------------------------------------------------------------
+ARBEIT SPEICHERN UND HOCHLADEN (im Hauptordner MIU-Projekt)
+------------------------------------------------------------
+
+    git add -A
+    git commit -m "Was ich gemacht habe"
+    git pull
+    git push
+
+Klein und oft committen, nicht alles am Ende der Woche.
+
+
+------------------------------------------------------------
+WICHTIGE DATEIEN
+------------------------------------------------------------
+
+src/app/app.html             Grundgerüst jeder Seite (Menü)
+src/app/app.routes.ts        Welche Adresse zeigt welche Seite
+src/app/pages/               Hier liegen alle Seiten
+src/app/core/pocketbase.service.ts   Verbindung zur Datenbank
+src/styles.css               Design für die ganze Website
+
+
+------------------------------------------------------------
+WENN ETWAS NICHT KLAPPT
+------------------------------------------------------------
+
+Seite zeigt "Laden fehlgeschlagen" / keine Daten
+-> PocketBase läuft nicht. Backend-Terminal prüfen.
+
+Fehler 403 in der Browser-Konsole
+-> Die Rechte (API Rules) der Collection sind gesperrt.
+
+Leere Werte auf der Seite
+-> Feldname im HTML stimmt nicht mit PocketBase überein
+   (Groß-/Kleinschreibung beachten).
+
+"npm" oder "ng" wird nicht erkannt
+-> VS Code komplett schließen und neu öffnen.
+   Windows, "Ausführung von Skripten ist deaktiviert":
+       Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+"Port 4200 is already in use"
+-> npm start läuft schon in einem anderen Terminal.
+   Dort Strg+C drücken oder das alte Terminal schließen.
+
+Fehler suchen im Browser:
+-> Windows F12, Mac Cmd+Option+I
+   Tab "Console": Fehlermeldungen
+   Tab "Network": Anfragen an PocketBase (Port 8090)
