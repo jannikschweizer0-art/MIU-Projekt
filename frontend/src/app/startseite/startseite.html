@@ -1,0 +1,58 @@
+<!-- Begrüßung mit Suche -->
+<section class="start">
+  <div class="breite">
+    <p class="oberzeile">Digitaler Raum · Studium und Lehre</p>
+    <h1>Dein <mark>Klassenraum</mark></h1>
+
+    <form class="suche" role="search" (submit)="suchen($event, suchfeld.value)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.suche" /></svg>
+      <input
+        #suchfeld
+        type="search"
+        placeholder="Suchen, z. B. 3D-Drucker, Beamer, Filament"
+        aria-label="Seite und Ausstattung durchsuchen"
+      />
+    </form>
+
+    <!-- Suchvorschläge: öffnen die Ausstattung schon gefiltert -->
+    <div class="chips">
+      @for (eintrag of schnellsuche; track eintrag.text) {
+        <a class="chip" routerLink="/ausstattung" [queryParams]="{ kategorie: eintrag.kategorie }">{{
+          eintrag.text
+        }}</a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Gelbgrüner Bereich -->
+<section class="bereiche">
+  <!-- Die vier Bereiche (Inhalte stehen in startseite.ts) -->
+  <div class="breite">
+    <p class="oberzeile">Wo finde ich was?</p>
+    <h2>Die Bereiche auf einen Blick</h2>
+    <div class="karten">
+      @for (bereich of bereiche; track bereich.titel) {
+        <a class="karte" [routerLink]="bereich.link">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="bereich.icon" /></svg>
+          </span>
+          <h3>{{ bereich.titel }}</h3>
+          <p>{{ bereich.text }}</p>
+          <span class="mehr">{{ bereich.mehr }} →</span>
+        </a>
+      }
+    </div>
+  </div>
+
+  <!-- Grüner Kasten: führt zum Formular auf der Seite Mitmachen -->
+  <div class="breite">
+    <div class="idee">
+      <div>
+        <h2>Hast du eine Idee für den Raum?</h2>
+        <p>Schlage Ausstattung vor, melde einen Mangel oder teile dein Projekt mit den anderen.</p>
+      </div>
+      <a class="knopf" routerLink="/mitmachen" [queryParams]="{ formular: 'kaufantrag' }">Idee einreichen →</a>
+    </div>
+  </div>
+</section>

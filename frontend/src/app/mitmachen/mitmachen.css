@@ -1,0 +1,90 @@
+button.karte {
+  font: inherit;
+  cursor: pointer;
+}
+
+.karte h3 {
+  font-size: 1.25rem;
+}
+
+.karte.gewaehlt {
+  border-color: var(--gruen-dunkel);
+  box-shadow: 0 0 0 1px var(--gruen-dunkel);
+}
+
+/* ---------- Formular ---------- */
+.formular-bereich {
+  scroll-margin-top: 100px;
+}
+
+.formular-kasten {
+  margin-top: 28px;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--gruen-blass);
+  border: 1px solid var(--rand);
+}
+
+.formular-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.formular-kopf h2 {
+  font-size: 1.6rem;
+}
+
+.schliessen {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rand);
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+}
+
+.zwei-spalten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.formular-kasten .meldung + .knopf {
+  margin-top: 18px;
+}
+
+/* ---------- Ablauf ---------- */
+.ablauf {
+  margin-top: 80px;
+}
+
+.schritte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schritte li {
+  padding-top: 18px;
+  border-top: 3px solid var(--gruen-hell);
+}
+
+.schritte small {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--gruen-dunkel);
+}
+
+.schritte h3 {
+  margin: 4px 0 6px;
+  font-size: 1.25rem;
+}
+
+.schritte p {
+  color: var(--text);
+}

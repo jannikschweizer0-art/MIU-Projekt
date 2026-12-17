@@ -1,0 +1,90 @@
+.kopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 32px;
+  margin-bottom: 24px;
+}
+
+.projekte {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.projekt {
+  overflow: hidden;
+  border: 1px solid var(--rand);
+  border-radius: 16px;
+  background: white;
+}
+
+.bild {
+  display: grid;
+  place-items: center;
+  height: 132px;
+  background: var(--gruen-zart);
+}
+
+/* jede zweite Karte etwas heller, wie im Entwurf */
+.projekt:nth-child(even) .bild {
+  background: var(--gruen-blass);
+}
+
+.bild svg {
+  width: 34px;
+  height: 34px;
+}
+
+.bild path {
+  stroke-width: 1.6;
+}
+
+.inhalt {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+}
+
+.abzeichen {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--gruen-blass);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.inhalt p {
+  color: var(--text);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tags span {
+  padding: 3px 8px;
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  background: var(--gruen-blass);
+  font-size: 0.75rem;
+}
+
+.eigenes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: var(--gruen-hell);
+  font-weight: 500;
+}

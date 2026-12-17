@@ -1,0 +1,41 @@
+<section class="seite">
+  <div class="breite">
+    <div class="kasten">
+      <p class="oberzeile">Konto</p>
+
+      @if (name()) {
+        <h1>Angemeldet</h1>
+        <p class="einleitung">Du bist angemeldet als <strong>{{ name() }}</strong>.</p>
+        <button type="button" class="knopf" (click)="abmelden()">Abmelden</button>
+      } @else {
+        <h1>Anmelden</h1>
+        <p class="einleitung">Melde dich mit deinem Hochschulkonto an.</p>
+
+        <form class="formular" (submit)="anmelden($event)">
+          <label>
+            Ich bin
+            <select name="rolle">
+              @for (r of rollen; track r.wert) {
+                <option [value]="r.wert">{{ r.text }}</option>
+              }
+            </select>
+          </label>
+          <label>
+            E-Mail
+            <input name="email" type="email" autocomplete="username" required />
+          </label>
+          <label>
+            Passwort
+            <input name="passwort" type="password" autocomplete="current-password" required />
+          </label>
+
+          @if (fehler()) {
+            <p class="meldung fehler">Anmeldung fehlgeschlagen. Stimmen E-Mail und Passwort, und läuft PocketBase?</p>
+          }
+
+          <button type="submit" class="knopf">Anmelden</button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

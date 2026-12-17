@@ -1,0 +1,96 @@
+.start {
+  padding-block: 64px 24px;
+  background: linear-gradient(var(--gruen-blass), white 370px);
+}
+
+.bereiche {
+  padding-block: 32px 88px;
+  background: var(--gelbgruen);
+}
+
+.bereiche .karte {
+  border-color: transparent;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 9vw, 4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+mark {
+  display: inline-block;
+  padding: 0 10px 3px;
+  border-radius: 6px;
+  background: var(--gruen-hell);
+  color: var(--gruen-dunkel);
+}
+
+.suche {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 640px;
+  height: 60px;
+  margin: 28px 0 14px;
+  padding: 0 18px;
+  border: 1px solid var(--gruen-dunkel);
+  border-radius: 10px;
+  background: white;
+  color: var(--titel);
+}
+
+.suche:focus-within {
+  outline: 2px solid var(--gruen-dunkel);
+}
+
+.suche svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.suche input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 1.05rem;
+}
+
+.idee {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 72px;
+  padding: 48px;
+  border-radius: 24px;
+  background: var(--gruen-hell);
+}
+
+.idee > div {
+  flex: 0 1 540px;
+}
+
+.idee h2 {
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+}
+
+.idee p {
+  margin-top: 10px;
+  color: #2f4a38;
+}
+
+@media (max-width: 560px) {
+  .start {
+    padding-top: 40px;
+  }
+
+  .idee {
+    padding: 28px 24px;
+  }
+}

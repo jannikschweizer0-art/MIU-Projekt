@@ -1,0 +1,131 @@
+/* Ganze Seite: Fußzeile bleibt unten, auch wenn wenig Inhalt da ist */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* ---------- Kopfzeile ---------- */
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+  border-bottom: 1px solid var(--rand);
+}
+
+.kopf-inhalt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  min-height: 72px;
+  padding-block: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--titel);
+  text-decoration: none;
+}
+
+.logo strong {
+  display: block;
+  font-family: var(--schrift-titel);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.logo small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.kopf nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.kopf nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.kopf nav a:hover {
+  color: var(--titel);
+  background: var(--gruen-blass);
+}
+
+.kopf nav a.aktiv {
+  background: var(--gruen-hell);
+  color: var(--titel);
+  font-weight: 700;
+}
+
+.kopf nav a.anmelden {
+  margin-left: 12px;
+  border: 1px solid var(--gruen-dunkel);
+  color: var(--gruen-dunkel);
+  font-weight: 700;
+}
+
+.kopf nav a.anmelden:hover,
+.kopf nav a.anmelden.aktiv {
+  background: var(--gruen-dunkel);
+  color: white;
+}
+
+/* ---------- Fußzeile ---------- */
+.fuss {
+  padding-block: 32px 56px;
+  border-top: 1px solid var(--rand);
+  background: var(--gruen-blass);
+  font-size: 0.9rem;
+}
+
+.fuss-inhalt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.fuss nav {
+  display: flex;
+  gap: 18px;
+}
+
+.fuss a {
+  color: var(--text);
+}
+
+.fuss a:hover {
+  color: var(--titel);
+}
+
+@media (max-width: 760px) {
+  .kopf {
+    position: static;
+  }
+
+  .kopf nav a {
+    padding: 6px 10px;
+  }
+
+  .kopf nav a.anmelden {
+    margin-left: 0;
+  }
+}

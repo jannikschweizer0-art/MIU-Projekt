@@ -1,0 +1,100 @@
+<section class="seite">
+  <div class="breite">
+    <p class="oberzeile">Mitmachen</p>
+    <h1>Was möchtest du tun?</h1>
+
+    <!-- Vier Karten: ein Klick öffnet das passende Formular darunter -->
+    <div class="karten">
+      @for (f of formulare; track f.typ) {
+        <button
+          type="button"
+          class="karte"
+          [class.gewaehlt]="offen() === f.typ"
+          [attr.aria-expanded]="offen() === f.typ"
+          (click)="oeffnen(f.typ)"
+        >
+          <span class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="f.icon" /></svg>
+          </span>
+          <h3>{{ f.titel }}</h3>
+          <p>{{ f.text }}</p>
+          <span class="mehr">{{ f.mehr }} →</span>
+        </button>
+      }
+    </div>
+
+    <!-- Formular (nur sichtbar, wenn eine Karte gewählt wurde) -->
+    <div #formularBereich class="formular-bereich">
+      @if (formular(); as f) {
+        <div class="formular-kasten">
+          <div class="formular-kopf">
+            <h2>{{ f.titel }}</h2>
+            <button type="button" class="schliessen" (click)="offen.set(null)" aria-label="Formular schließen">✕</button>
+          </div>
+
+          @if (status() === 'gesendet') {
+            <p class="meldung">Danke! Deine Nachricht ist angekommen. Wir melden uns bei dir.</p>
+            <button type="button" class="knopf" (click)="status.set('bereit')">Noch etwas einreichen</button>
+          } @else {
+            <form class="formular" (submit)="absenden($event)">
+              <label>
+                {{ f.feld1 }}
+                <input name="titel" required [placeholder]="f.feld1Beispiel" [attr.list]="f.typ === 'mangel' ? 'geraeteliste' : null" />
+              </label>
+
+              <label>
+                {{ f.feld2 }}
+                <textarea name="text" required [placeholder]="f.feld2Beispiel"></textarea>
+              </label>
+
+              <div class="zwei-spalten">
+                <label>
+                  Dein Name
+                  <input name="name" autocomplete="name" required />
+                </label>
+                <label>
+                  E-Mail (für Rückfragen)
+                  <input name="email" type="email" autocomplete="email" required />
+                </label>
+              </div>
+
+              @if (status() === 'fehler') {
+                <p class="meldung fehler">
+                  Das hat nicht geklappt. Läuft PocketBase, und gibt es dort die Collection „meldungen“?
+                </p>
+              }
+
+              <div>
+                <button type="submit" class="knopf" [disabled]="status() === 'sendet'">
+                  {{ status() === 'sendet' ? 'Wird gesendet …' : 'Absenden →' }}
+                </button>
+              </div>
+            </form>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Vorschläge für das Feld "Welches Gerät?" beim Mangel melden -->
+    <datalist id="geraeteliste">
+      @for (g of geraete; track g.name) {
+        <option [value]="g.name"></option>
+      }
+    </datalist>
+
+    <!-- So läuft's -->
+    <div class="ablauf">
+      <p class="oberzeile">So läuft's</p>
+      <h2>Von der Idee zur Anschaffung</h2>
+      <ol class="schritte">
+        @for (s of schritte; track s.titel; let i = $index) {
+          <li>
+            <small>Schritt {{ i + 1 }}</small>
+            <h3>{{ s.titel }}</h3>
+            <p>{{ s.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

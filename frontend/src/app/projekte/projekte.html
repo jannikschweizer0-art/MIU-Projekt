@@ -1,0 +1,51 @@
+<section class="seite">
+  <div class="breite">
+    <div class="kopfzeile">
+      <div>
+        <p class="oberzeile">Galerie</p>
+        <h1>Projekte aus dem Raum</h1>
+      </div>
+      <p class="einleitung">Was hier schon entstanden ist, zum Nachmachen und Weiterdenken.</p>
+    </div>
+
+    <div class="chips" role="group" aria-label="Thema">
+      @for (t of ['Alle', ...tags]; track t) {
+        <button
+          type="button"
+          class="chip"
+          [class.aktiv]="filter() === t"
+          [attr.aria-pressed]="filter() === t"
+          (click)="filter.set(t)"
+        >
+          {{ t }}
+        </button>
+      }
+    </div>
+
+    <div class="projekte">
+      @for (p of liste(); track p.titel) {
+        <article class="projekt">
+          <!-- Platzhalter für ein Foto des Projekts -->
+          <div class="bild" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path [attr.d]="icons.monitor" /></svg>
+          </div>
+          <div class="inhalt">
+            <span class="abzeichen">Beispiel</span>
+            <h3>{{ p.titel }}</h3>
+            <p>{{ p.text }}</p>
+            <div class="tags">
+              @for (t of p.tags; track t) {
+                <span>{{ t }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="eigenes">
+      <p>Du hast selbst etwas im Raum umgesetzt?</p>
+      <a class="knopf" routerLink="/mitmachen" [queryParams]="{ formular: 'projekt' }">Projekt teilen →</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+.kasten {
+  max-width: 460px;
+  margin-inline: auto;
+  padding: 40px;
+  border: 1px solid var(--rand);
+  border-radius: 20px;
+  background: white;
+}
+
+.einleitung {
+  margin-bottom: 28px;
+}
+
+@media (max-width: 520px) {
+  .kasten {
+    padding: 24px;
+  }
+}

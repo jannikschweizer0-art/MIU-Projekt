@@ -1,0 +1,58 @@
+<section class="seite">
+  <div class="breite">
+    <p class="oberzeile">Orientierung</p>
+    <h1>Der Raum auf einen Blick</h1>
+    <p class="einleitung">Klicke auf einen Bereich, um zu sehen, was dort steht.</p>
+
+    <div class="layout">
+      <!-- Grundriss: jeder Bereich ist ein Knopf -->
+      <figure class="plan-rahmen">
+        <div class="plan">
+          <span class="tafel" aria-hidden="true"></span>
+          <p class="tafel-text">Tafel / Leinwand</p>
+
+          <div class="raster">
+            @for (id of ['praesentation', 'medienecke', 'arbeitszone', 'werkstatt', 'stauraum']; track id) {
+              <button
+                type="button"
+                class="zone {{ id }}"
+                [class.aktiv]="auswahl() === id"
+                [attr.aria-pressed]="auswahl() === id"
+                (click)="auswahl.set(id)"
+              >
+                <strong>{{ zone(id).name }}</strong>
+                @if (id !== 'stauraum') {
+                  <small>{{ zone(id).kurz }}</small>
+                }
+                @if (id === 'arbeitszone') {
+                  <span class="tische" aria-hidden="true"><i></i><i></i><i></i></span>
+                }
+              </button>
+            }
+          </div>
+        </div>
+        <figcaption class="hinweis">Grundriss schematisch, nicht maßstabsgetreu.</figcaption>
+      </figure>
+
+      <!-- Übersicht ("Notiz") zum ausgewählten Bereich -->
+      <aside class="notiz" aria-live="polite">
+        <p class="oberzeile">Bereich</p>
+        <h2>{{ bereich().name }}</h2>
+        <p class="beschreibung">{{ bereich().beschreibung }}</p>
+
+        <ul>
+          @for (geraet of geraete(); track geraet.name) {
+            <li>
+              <a routerLink="/ausstattung" [queryParams]="{ suche: geraet.name }">
+                <span>{{ geraet.name }}</span>
+                <small>{{ geraet.kategorie }}</small>
+              </a>
+            </li>
+          }
+        </ul>
+
+        <p class="klein">Beispielinhalte. Die Liste wird später aus der Datenbank geladen.</p>
+      </aside>
+    </div>
+  </div>
+</section>

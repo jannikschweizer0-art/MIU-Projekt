@@ -1,0 +1,53 @@
+<section class="seite">
+  <div class="breite">
+    <p class="oberzeile">Ausstattung</p>
+    <h1>Alles, was im Raum steht</h1>
+
+    <input
+      class="filter"
+      type="search"
+      placeholder="Filtern, z. B. Audio oder Werkstatt"
+      aria-label="Ausstattung filtern"
+      [value]="suche()"
+      (input)="suche.set(filterfeld.value)"
+      #filterfeld
+    />
+
+    <div class="chips" role="group" aria-label="Kategorie">
+      @for (k of ['Alle', ...kategorien]; track k) {
+        <button
+          type="button"
+          class="chip"
+          [class.aktiv]="kategorie() === k"
+          [attr.aria-pressed]="kategorie() === k"
+          (click)="kategorie.set(k)"
+        >
+          {{ k }}
+        </button>
+      }
+    </div>
+
+    @if (liste().length) {
+      <div class="geraete">
+        @for (geraet of liste(); track geraet.name) {
+          <!-- Klick auf ein Gerät zeigt im Raumplan, wo es steht -->
+          <a class="karte" routerLink="/raumplan" [queryParams]="{ bereich: geraet.bereich }" title="Im Raumplan zeigen">
+            <small class="bereich">{{ bereichName(geraet.bereich) }}</small>
+            <h3>{{ geraet.name }}</h3>
+            <p>{{ geraet.kategorie }}</p>
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="leer">
+        <p>Nichts gefunden. Fehlt etwas im Raum?</p>
+        <div>
+          <button type="button" class="chip" (click)="zuruecksetzen()">Filter zurücksetzen</button>
+          <a class="chip" routerLink="/mitmachen" [queryParams]="{ formular: 'kaufantrag' }">Anschaffung vorschlagen →</a>
+        </div>
+      </div>
+    }
+
+    <p class="hinweis">Beispielinhalte. Die Liste wird später aus der Datenbank geladen.</p>
+  </div>
+</section>
